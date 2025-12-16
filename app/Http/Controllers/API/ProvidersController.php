@@ -4,15 +4,17 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Validator;
+use App\Models\Providers;
+use Illuminate\Validation\Rule;
 
-class ProveedoresController extends Controller
+class ProvidersController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+
+    public function index(): JsonResponse
     {
-         // Se aplica la misma lógica: solo mostrar los activos.
+        // Se aplica la misma lógica: solo mostrar los activos.
         $providers = Providers::where('is_active', true)->get();
         return response()->json([
             'success' => true,
@@ -20,12 +22,9 @@ class ProveedoresController extends Controller
         ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function store(Request $request): JsonResponse
     {
-         // Adaptamos las reglas de validación al modelo de Proveedor.
+        // Adaptamos las reglas de validación al modelo de Proveedor.
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
             'rfc' => 'required|string|max:13|unique:providers,rfc',
@@ -52,12 +51,9 @@ class ProveedoresController extends Controller
         ], 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(string $id): JsonResponse
     {
-         // Usamos find() para manejar manualmente el error 404.
+        // Usamos find() para manejar manualmente el error 404.
         $provider = Providers::find($id);
 
         if (!$provider) {
@@ -73,10 +69,7 @@ class ProveedoresController extends Controller
         ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(Request $request, string $id): JsonResponse
     {
         $provider = Providers::find($id);
 
@@ -114,12 +107,9 @@ class ProveedoresController extends Controller
         ]);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(string $id): JsonResponse
     {
-         $provider = Providers::find($id);
+        $provider = Providers::find($id);
 
         if (!$provider) {
             return response()->json([

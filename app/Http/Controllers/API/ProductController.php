@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
-use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Validator;
+use App\Models\Product;
 
 class ProductController extends Controller
 {
@@ -15,8 +15,8 @@ class ProductController extends Controller
      */
     public function index(): JsonResponse
     {
-       $products = Product::where('is_active', true)->get();
-       return response()->json([
+        $products = Product::where('is_active', true)->get();
+        return response()->json([
             'success' => true,
             'data' => $products
         ]);
@@ -25,9 +25,8 @@ class ProductController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request): JsonResponse
+    public function store(Request $request) : JsonResponse
     {
-        //Validar datos de entrada
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
@@ -42,52 +41,50 @@ class ProductController extends Controller
             ], 422);
         }
 
-        // Crear un nuevo producto
         $product = Product::create($request->all());
 
         return response()->json([
             'success' => true,
             'data' => $product,
-            'message' => 'Product created successfully.'
+            'message' => 'Producto creado exitosamente.'
         ], 201);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id): JsonResponse
+    public function show(string $id) : JsonResponse
     {
         $product = Product::find($id);
 
-        if (!$product) {
-            return response()->json([
+        if (!$product){
+            return response()->json ([
                 'success' => false,
-                'message' => 'Product not found.'
+                'message' => 'Producto no encontrado.'
             ], 404);
         }
 
         return response()->json([
-                'success' => true,
-                'data' => $product
-            ]);
-
+            'success' => true,
+            'data' => $product
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id): JsonResponse
+    public function update(Request $request, string $id) : JsonResponse
     {
         $product = Product::find($id);
 
-        if (!$product) {
-            return response()->json([
+        if (!$product){
+            return response()->json ([
                 'success' => false,
-                'message' => 'Product not found.'
+                'message' => 'Producto no encontrado.'
             ], 404);
         }
 
-         $validator = Validator::make($request->all(), [
+        $validator = Validator::make($request->all(), [
             'name' => 'sometimes|string|max:255',
             'description' => 'sometimes|nullable|string',
             'price' => 'sometimes|numeric|min:0',
@@ -102,34 +99,34 @@ class ProductController extends Controller
             ], 422);
         }
 
-        // Actualizar el producto
         $product->update($request->all());
 
         return response()->json([
             'success' => true,
             'data' => $product,
-            'message' => 'Product updated successfully.'
+            'message' => 'Producto actualizado exitosamente.'
         ]);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id): JsonResponse
+    public function destroy(string $id) : JsonResponse
     {
         $product = Product::find($id);
 
-        if (!$product) {
-            return response()->json([
+        if (!$product){
+            return response()->json ([
                 'success' => false,
-                'message' => 'Product not found.'
+                'message' => 'Producto no encontrado.'
             ], 404);
         }
-        // Eliminar el producto
+
         $product->delete();
+
         return response()->json([
             'success' => true,
-            'message' => 'Product deleted successfully.'
+            'message' => 'Producto eliminado exitosamente.'
         ]);
     }
 }
